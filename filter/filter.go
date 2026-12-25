@@ -164,7 +164,7 @@ func (f *Filter) Start() {
 			continue
 		}
 
-		// check to see if relation (table name) is found in the lsit
+		// check to see if relation (table name) is found in the list
 		found := false
 		if f.regex {
 			var matched bool

@@ -187,7 +187,7 @@ func (t *KafkaTransporter) StartTransporting() {
 			return
 		}
 
-		// if transportWithRetry was cancelled, then loop back around to process another potential batch or shutdown
+		// if sendBatchToKafka was cancelled, then loop back around to process another potential batch or shutdown
 		if cancelled {
 			continue
 		}
