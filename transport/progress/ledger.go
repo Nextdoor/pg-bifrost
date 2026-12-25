@@ -22,7 +22,7 @@ import (
 	"github.com/cevaris/ordered_map"
 )
 
-// LedgerEntry are used by ledger to keep track of the current count of wal messages per
+// LedgerEntry is used by ledger to keep track of the current count of wal messages per
 // transaction that have been both seen and written.
 // It uses WalTuple to back-reference to the transactionToTimeBasedKey.
 type LedgerEntry struct {
@@ -34,7 +34,7 @@ type LedgerEntry struct {
 }
 
 // Ledger keeps track of ledger entries in order. When any given ledger entry count is 0 and
-// it has a non-nil CommitWalStart, the WalsStart is emitted and the entry is cleared.
+// it has a non-nil CommitWalStart, the WalStart is emitted and the entry is cleared.
 type Ledger struct {
 	items                     *ordered_map.OrderedMap // string => LedgerEntry
 	transactionToTimeBasedKey map[string]string
@@ -50,7 +50,7 @@ func (l *Ledger) updateSeen(seen *Seen) error {
 	if val, ok := l.transactionToTimeBasedKey[seen.Transaction]; ok {
 		if val != seen.TimeBasedKey {
 			// If you see a progress again with the same transaction but different timeBasedKey,
-			// its outdated and must be deleted as there is a new temporally unique instance of
+			// it's outdated and must be deleted as there is a new temporally unique instance of
 			// a transaction to keep track of.
 			l.items.Delete(val)
 
@@ -101,7 +101,7 @@ func (l *Ledger) updateWritten(written *Written) error {
 		// if time based key does not match then remove from ledger
 		if val != written.TimeBasedKey {
 			// If you see a progress again with the same transaction but different timeBasedKey,
-			// its outdated and must be deleted as there is a new temporally unique instance of
+			// it's outdated and must be deleted as there is a new temporally unique instance of
 			// a transaction to keep track of.
 			l.items.Delete(val)
 
@@ -142,7 +142,7 @@ func (l *Ledger) updateWritten(written *Written) error {
 func (l *Ledger) remove(timeBasedKey string) {
 	val, ok := l.items.Get(timeBasedKey)
 	if !ok {
-		// Did not find an outdated tranaction, passing...
+		// Did not find an outdated transaction, passing...
 		return
 	}
 

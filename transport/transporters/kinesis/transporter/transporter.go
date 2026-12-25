@@ -104,7 +104,7 @@ func NewTransporter(shutdownHandler shutdown.ShutdownHandler,
 
 	if *awsAccessKeyId != "" || *awsSecretAccessKey != "" {
 		// Force static credentials from pg-bifrost configuration.
-		// Note: if we expect to fail and not infer credentials if only one of the ID or Key was specified
+		// Note: we expect to fail and not infer credentials if only one of the ID or Key was specified
 		awsConfig.Credentials = credentials.NewStaticCredentials(*awsAccessKeyId, *awsSecretAccessKey, "")
 	}
 
